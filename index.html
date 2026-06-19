@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sadhna Kumari | Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1a56db;
+      --blue-dark:  #1e429f;
+      --blue-light: #ebf5ff;
+      --text:       #1f2937;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --white:      #ffffff;
+      --bg:         #f9fafb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand { font-weight: 700; font-size: 1.1rem; color: var(--blue-dark); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #1e429f 0%, #1a56db 50%, #3f83f8 100%);
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 3px solid rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; font-weight: 700; color: white;
+      margin: 0 auto 1.5rem;
+      letter-spacing: 1px;
+    }
+    .hero h1 { font-size: 2.8rem; font-weight: 700; color: white; margin-bottom: .5rem; }
+    .hero .role { font-size: 1.15rem; color: rgba(255,255,255,0.85); margin-bottom: 1.2rem; font-weight: 400; }
+    .hero .location { font-size: 0.9rem; color: rgba(255,255,255,0.65); margin-bottom: 2rem; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: .65rem 1.6rem; border-radius: 6px;
+      font-size: .9rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all .2s;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .btn-white { background: white; color: var(--blue-dark); }
+    .btn-white:hover { background: #f0f4ff; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.6); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.6rem; font-weight: 700; color: var(--blue-dark);
+      margin-bottom: .4rem;
+    }
+    .section-line {
+      width: 48px; height: 4px; background: var(--blue);
+      border-radius: 2px; margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: white; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); font-size: .97rem; margin-bottom: 1rem; line-height: 1.75; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-card {
+      background: var(--blue-light); border-radius: 10px;
+      padding: 1.2rem; text-align: center;
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--blue-dark); }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+    .skill-card {
+      background: white; border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.6rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .skill-card:hover { box-shadow: 0 6px 24px rgba(26,86,219,.1); transform: translateY(-2px); }
+    .skill-card h4 { font-size: .8rem; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; }
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag {
+      background: var(--blue-light); color: var(--blue-dark);
+      font-size: .78rem; font-weight: 500;
+      padding: .25rem .7rem; border-radius: 20px;
+    }
+    .tag.muted { background: #f3f4f6; color: var(--muted); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: white; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 8px; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-dot {
+      position: absolute; left: -2rem; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--blue); border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .4rem; margin-bottom: .4rem; }
+    .timeline-title { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .timeline-company { font-size: .88rem; color: var(--blue); font-weight: 500; margin-bottom: .6rem; }
+    .timeline-date {
+      font-size: .8rem; background: var(--blue-light);
+      color: var(--blue-dark); padding: .2rem .7rem;
+      border-radius: 20px; font-weight: 500; white-space: nowrap;
+    }
+    .timeline-list { list-style: none; padding: 0; }
+    .timeline-list li {
+      font-size: .9rem; color: var(--muted); padding: .3rem 0 .3rem 1.2rem;
+      position: relative; line-height: 1.6;
+    }
+    .timeline-list li::before {
+      content: ''; position: absolute; left: 0; top: .7rem;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+    .project-card {
+      background: white; border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 2rem; margin-bottom: 1.5rem;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 32px rgba(26,86,219,.12); transform: translateY(-2px); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    .project-name { font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); }
+    .project-badge {
+      font-size: .75rem; background: #dcfce7; color: #166534;
+      padding: .2rem .7rem; border-radius: 20px; font-weight: 600;
+    }
+    .project-desc { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.7; }
+    .project-points { list-style: none; padding: 0; margin-bottom: 1.2rem; }
+    .project-points li {
+      font-size: .88rem; color: var(--muted);
+      padding: .25rem 0 .25rem 1.2rem; position: relative;
+    }
+    .project-points li::before {
+      content: ''; position: absolute; left: 0; top: .65rem;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+    }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+    /* ── EDUCATION ── */
+    #education { background: white; }
+    .edu-card {
+      background: var(--blue-light); border-radius: 12px;
+      padding: 1.4rem 1.8rem; margin-bottom: 1rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem;
+    }
+    .edu-degree { font-size: .97rem; font-weight: 600; color: var(--blue-dark); margin-bottom: .25rem; }
+    .edu-college { font-size: .85rem; color: var(--muted); }
+    .edu-date { font-size: .82rem; color: var(--blue); font-weight: 600; white-space: nowrap; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, #1e429f 0%, #1a56db 100%);
+      text-align: center; padding: 5rem 2rem;
+    }
+    #contact .section-title { color: white; }
+    #contact .section-line { background: rgba(255,255,255,0.5); margin: .4rem auto 1.5rem; }
+    #contact p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: .97rem; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white; text-decoration: none;
+      padding: .65rem 1.4rem; border-radius: 8px;
+      font-size: .88rem; font-weight: 500;
+      transition: background .2s, transform .2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.2); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 1.5rem;
+      font-size: .82rem; color: var(--muted);
+      background: var(--bg); border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .timeline-header { flex-direction: column; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Sadhna Kumari</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="avatar">SK</div>
+    <h1>Sadhna Kumari</h1>
+    <p class="role">Software Engineer &nbsp;·&nbsp; Frontend Developer</p>
+    <p class="location">📍 Bengaluru, India</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-white">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Software Engineer with 1+ years of experience building responsive, user-centric web interfaces for enterprise applications. I specialize in translating UI/UX requirements into clean, maintainable frontend code.</p>
+        <p>At L&Q Technologies, I developed reusable UI component libraries, interactive dashboards, and REST API-integrated frontend views for an AI-powered meeting management product used by enterprise clients.</p>
+        <p>I enjoy building things that look good and work flawlessly across all devices.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">REST APIs Integrated</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Core Tech Skills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Live Enterprise Product</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Core Frontend</h4>
+        <div class="tag-wrap">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">SCSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Frameworks & Libraries</h4>
+        <div class="tag-wrap">
+          <span class="tag">Angular</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Tools & Workflow</h4>
+        <div class="tag-wrap">
+          <span class="tag">Git</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Browser DevTools</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Database</h4>
+        <div class="tag-wrap">
+          <span class="tag">SQL</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Additional</h4>
+        <div class="tag-wrap">
+          <span class="tag muted">Node.js (basic)</span>
+          <span class="tag muted">Python (basic)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-line"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-title">Software Engineer</div>
+            <div class="timeline-company">L&Q Technologies Private Limited · Bengaluru</div>
+          </div>
+          <span class="timeline-date">Jan 2024 – Apr 2026</span>
+        </div>
+        <ul class="timeline-list">
+          <li>Built responsive, component-based web interfaces using HTML, CSS/SCSS, and JavaScript with a focus on reusable UI patterns and cross-module consistency.</li>
+          <li>Developed a reusable UI component library that reduced frontend development time across project management, task tracking, and user administration modules.</li>
+          <li>Designed and built interactive dashboards and reporting screens with data visualisations for project monitoring and team productivity tracking.</li>
+          <li>Integrated REST APIs to dynamically render real-time data including meeting insights, tasks, and project analytics on frontend views.</li>
+          <li>Implemented responsive layouts and ensured consistent UI rendering across devices and screen sizes.</li>
+          <li>Translated UI/UX requirements into clean, maintainable frontend code, collaborating closely with designers and backend engineers.</li>
+          <li>Participated in sprint planning, code reviews, and cross-functional delivery of production-ready features.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-name">MeetingAction.AI</div>
+          <div style="font-size:.85rem;color:var(--muted);margin-top:.2rem;">Meeting Intelligence & Action Management Platform</div>
+        </div>
+        <span class="project-badge">Live Product</span>
+      </div>
+      <p class="project-desc">
+        An AI-powered enterprise platform for managing meetings, action items, and project workflows. I was responsible for the complete frontend — from user-facing dashboards to administration screens.
+      </p>
+      <ul class="project-points">
+        <li>Built user interfaces for meeting lifecycle management, action tracking, and project progress monitoring.</li>
+        <li>Developed responsive administration screens and dashboards consumed by enterprise clients.</li>
+        <li>Integrated REST APIs to display AI-generated meeting insights, task assignments, and project timelines.</li>
+        <li>Created reusable component architecture improving UI consistency and maintainability across the product.</li>
+      </ul>
+      <div class="tech-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">SCSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Master of Science — Industrial Mathematics with Computer Applications</div>
+        <div class="edu-college">Nowrosjee Wadia College, Pune, Maharashtra</div>
+      </div>
+      <div class="edu-date">Jul 2021 – Jun 2024</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Science — Mathematics</div>
+        <div class="edu-college">Sri Arvind Mahila College, Patna, Bihar</div>
+      </div>
+      <div class="edu-date">Jul 2017 – Dec 2020</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-line"></div>
+    <p>Open to frontend developer opportunities. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:roysadhna021@gmail.com" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+        roysadhna021@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/sadhna-kumari-866060250" target="_blank" class="contact-link">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by Sadhna Kumari &nbsp;·&nbsp; 2026</p>
+</footer>
+
+</body>
+</html>
